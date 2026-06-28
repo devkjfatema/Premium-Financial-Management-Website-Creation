@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folk Williams Financial Management — Modern Institutional Trust</title>
+    <!-- Tailwind CSS for high-fidelity layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            DEFAULT: '#0B1E36', // Deep Oceanic Blue
+                            light: '#1B355A',
+                            accent: '#00AFD2', // Logo Vibrant Cyan
+                        },
+                        sand: {
+                            DEFAULT: '#FAF6F0', // Main background warm white
+                            accent: '#E3D7C5', // Warm Sand/Cream line
+                            dark: '#D5C4AB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5C4AB;
+            border-radius: 3px;
+        }
+        .grid-line {
+            border-color: rgba(227, 215, 197, 0.4);
+        }
+        .page-transition {
+            transition: opacity 0.4s ease-in-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hidden-page {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .active-page {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-sand text-ocean font-sans antialiased overflow-x-hidden selection:bg-ocean selection:text-sand">
+
+    <!-- Top Premium Micro-Banner -->
+    <div class="bg-ocean text-sand text-[11px] uppercase tracking-[0.15em] py-2.5 px-6 flex justify-between items-center border-b border-sand/10 z-50 relative">
+        <span>Folk Williams Financial Management — Est. 1998</span>
+        <div class="flex gap-4">
+            <a href="javascript:void(0)" onclick="navigateTo('contact')" class="hover:text-ocean-accent transition-colors">Charles Schwab Portal</a>
+            <span class="opacity-40">|</span>
+            <a href="javascript:void(0)" onclick="navigateTo('contact')" class="hover:text-ocean-accent transition-colors">Fidelity Portal</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 bg-sand/90 backdrop-blur-md border-b grid-line z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <!-- Brand / Logo Grid Alignment -->
+            <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex items-center gap-4 group">
+                <!-- Referencing verbatim: FWFM Logo_2.jpg -->
+                <img src="FWFM Logo_2.jpg" alt="FWFM Logo_2.jpg" class="h-12 w-auto object-contain group-hover:opacity-90 transition-opacity">
+                <div class="leading-none">
+                    <span class="font-serif text-xl tracking-wide font-semibold block">FOLK WILLIAMS</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] opacity-60 block mt-0.5">Financial Management</span>
+                </div>
+            </a>
+
+            <!-- Editorial Nav Links (Dynamic SPA Router) -->
+            <div class="hidden lg:flex items-center gap-8 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a href="javascript:void(0)" id="nav-home" onclick="navigateTo('home')" class="nav-link hover:text-ocean-accent transition-colors border-b border-transparent py-1">Home</a>
+                <a href="javascript:void(0)" id="nav-tax-prep" onclick="navigateTo('tax-prep')" class="nav-link hover:text-ocean-accent transition-colors border-b border-transparent py-1">Tax Prep</a>
+                <a href="javascript:void(0)" id="nav-accounting" onclick="navigateTo('accounting')" class="nav-link hover:text-ocean-accent transition-colors border-b border-transparent py-1">Strategic Accounting</a>
+                <a href="javascript:void(0)" id="nav-business-management" onclick="navigateTo('business-management')" class="nav-link hover:text-ocean-accent transition-colors border-b border-transparent py-1">Elite Advisory</a>
+                <a href="javascript:void(0)" id="nav-insights" onclick="navigateTo('insights')" class="nav-link hover:text-ocean-accent transition-colors border-b border-transparent py-1">Insights Hub</a>
+                <a href="javascript:void(0)" id="nav-contact" onclick="navigateTo('contact')" class="nav-link hover:text-ocean-accent transition-colors border-b border-transparent py-1">Contact</a>
+            </div>
+
+            <!-- CTA/Portal Access -->
+            <div class="flex items-center gap-4">
+                <a href="javascript:void(0)" onclick="navigateTo('contact')" class="border border-ocean hover:bg-ocean hover:text-sand transition-all duration-300 text-xs uppercase tracking-widest px-6 py-3 rounded-none font-medium">
+                    Secure Portal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FLOATING DIRECTORY / PROTOTYPE HELPER -->
+    <div class="fixed bottom-6 right-6 z-50 bg-ocean text-sand border border-sand/20 shadow-2xl p-4 max-w-sm hidden md:block">
+        <p class="text-[10px] uppercase tracking-widest opacity-60 mb-2">Prototype Navigation Engine</p>
+        <p class="text-xs text-sand/80 font-light mb-3">Instantly load any of the 6 required structural pages:</p>
+        <div class="grid grid-cols-2 gap-2 text-[10px] font-semibold tracking-wider uppercase">
+            <button onclick="navigateTo('home')" class="bg-sand/10 hover:bg-sand/25 p-2 transition-colors text-left border border-white/5">01. Homepage</button>
+            <button onclick="navigateTo('tax-prep')" class="bg-sand/10 hover:bg-sand/25 p-2 transition-colors text-left border border-white/5">02. Tax Prep</button>
+            <button onclick="navigateTo('accounting')" class="bg-sand/10 hover:bg-sand/25 p-2 transition-colors text-left border border-white/5">03. Accounting</button>
+            <button onclick="navigateTo('business-management')" class="bg-sand/10 hover:bg-sand/25 p-2 transition-colors text-left border border-white/5">04. Elite Advisory</button>
+            <button onclick="navigateTo('insights')" class="bg-sand/10 hover:bg-sand/25 p-2 transition-colors text-left border border-white/5">05. Insights Hub</button>
+            <button onclick="navigateTo('contact')" class="bg-sand/10 hover:bg-sand/25 p-2 transition-colors text-left border border-white/5">06. Contact</button>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 1: HOMEPAGE ================= -->
+    <main id="page-home" class="page-transition active-page">
+        <!-- Hero Section -->
+        <section class="relative min-h-[85vh] flex flex-col justify-center py-20 px-6 border-b grid-line bg-[#F7F2E9]">
+            <div class="absolute inset-0 grid grid-cols-4 pointer-events-none opacity-20">
+                <div class="border-r grid-line h-full"></div>
+                <div class="border-r grid-line h-full"></div>
+                <div class="border-r grid-line h-full"></div>
+                <div></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 border border-ocean/10 bg-sand/60 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-ocean-accent animate-pulse"></span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-medium opacity-80">A New Era of Wealth Stewardship</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[0.95] text-ocean">
+                        Institutional trust.<br>
+                        <span class="italic font-normal">Modern velocity.</span>
+                    </h1>
+                    
+                    <p class="font-sans text-lg md:text-xl text-ocean/80 max-w-xl font-light leading-relaxed">
+                        We completely reject the cold, sterile financial interface. Folk Williams delivers human-centric, high-fidelity financial architecture across Tax, Accounting, and Business Advisory.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="javascript:void(0)" onclick="navigateTo('tax-prep')" class="bg-ocean text-sand hover:bg-ocean-light transition-all duration-300 px-8 py-4 text-xs uppercase tracking-widest text-center font-medium">
+                            Explore Tax Preparation
+                        </a>
+                        <a href="javascript:void(0)" onclick="navigateTo('business-management')" class="border border-ocean/20 hover:border-ocean hover:bg-sand/30 transition-all duration-300 px-8 py-4 text-xs uppercase tracking-widest text-center font-medium">
+                            HNW Advisory Portal
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div class="relative group p-4 border grid-line bg-sand/40 max-w-[280px] lg:max-w-full">
+                        <!-- Referencing verbatim: FWFM Logo_2.jpg -->
+                        <img src="FWFM Logo_2.jpg" alt="Folk Williams Core Icon" class="w-full h-auto object-contain filter drop-shadow-sm group-hover:scale-[1.02] transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 right-4 bg-sand/95 backdrop-blur-md p-4 border grid-line">
+                            <p class="text-[10px] uppercase tracking-widest opacity-60">Corporate Registry</p>
+                            <p class="font-serif text-sm italic mt-1">"Deep institutional roots combined with rapid digital adaptability."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The 3 Pillars Section -->
+        <section class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="mb-16 text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ocean/60 font-semibold block">Primary Framework</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light">The Three Service Pillars</h2>
+                <div class="w-12 h-[1px] bg-sand-dark mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Pillar 1: Tax Preparation (Inclusive) -->
+                <div class="bg-sand border grid-line p-10 flex flex-col justify-between hover:shadow-xl hover:border-sand-dark transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-ocean-accent/5 rounded-full blur-2xl group-hover:bg-ocean-accent/10 transition-all"></div>
+                    <div>
+                        <span class="font-serif text-5xl italic font-light opacity-30 text-ocean">01</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-4 mb-2 tracking-wide text-ocean">Tax Preparation</h3>
+                        <p class="text-xs uppercase tracking-[0.15em] text-ocean-accent font-semibold mb-6">Open to All Clients</p>
+                        <p class="text-sm font-light text-ocean/70 leading-relaxed mb-8">
+                            Our institutional-grade tax filing, compliance, and optimization services are structured for individuals and families of all backgrounds, wealth brackets, and income levels.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="javascript:void(0)" onclick="navigateTo('tax-prep')" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold group-hover:text-ocean-accent transition-colors">
+                            Learn More <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Accounting Services (Growing Entities) -->
+                <div class="bg-sand border grid-line p-10 flex flex-col justify-between hover:shadow-xl hover:border-sand-dark transition-all duration-500 group relative">
+                    <div>
+                        <span class="font-serif text-5xl italic font-light opacity-30 text-ocean">02</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-4 mb-2 tracking-wide text-ocean">Strategic Accounting</h3>
+                        <p class="text-xs uppercase tracking-[0.15em] opacity-60 font-semibold mb-6">For Growing Businesses</p>
+                        <p class="text-sm font-light text-ocean/70 leading-relaxed mb-8">
+                            Comprehensive bookkeeping, structural planning, cash flow strategy, and robust dynamic accounting cycles configured to scale rapidly with emerging companies.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="javascript:void(0)" onclick="navigateTo('accounting')" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold group-hover:text-ocean-accent transition-colors">
+                            Explore Platform <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Business Management (Elite/HNW) -->
+                <div class="bg-ocean text-sand border border-ocean/50 p-10 flex flex-col justify-between hover:shadow-2xl transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-sand/10 rounded-full blur-3xl group-hover:bg-sand/20 transition-all"></div>
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <span class="font-serif text-5xl italic font-light opacity-20 text-sand">03</span>
+                            <span class="bg-sand/10 text-[9px] uppercase tracking-[0.2em] font-medium px-2.5 py-1 text-sand-dark">Exclusive</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold mt-4 mb-2 tracking-wide text-sand">Business Management</h3>
+                        <p class="text-xs uppercase tracking-[0.15em] text-sand-dark font-semibold mb-6">For High-Profile Segment</p>
+                        <p class="text-sm font-light text-sand-dark/80 leading-relaxed mb-8">
+                            Our highest-touch boutique ecosystem, combining multi-channel asset structuring, high-volume asset security, and lifestyle management services.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="javascript:void(0)" onclick="navigateTo('business-management')" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-sand hover:text-ocean-accent transition-colors">
+                            Launch Segment Tool <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exclusive Inclusive Tax Prep Callout -->
+        <section class="py-20 bg-white border-y grid-line">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-ocean-accent font-semibold block">Sovereign Standard</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-light text-ocean">Tax execution built for everyone, without compromise.</h2>
+                    <p class="text-ocean/80 font-light leading-relaxed">
+                        We firmly state that exceptional tax advisory should not be gated by extreme net-worth requirements. Every single filer client, from young professional to legacy estate owner, receives the exact same rigorous CPA validation, security matrix, and optimal legal deduction architecture.
+                    </p>
+                    <div class="pt-2">
+                        <a href="javascript:void(0)" onclick="navigateTo('tax-prep')" class="inline-flex items-center gap-3 bg-ocean text-sand px-6 py-3.5 text-xs uppercase tracking-widest font-medium hover:bg-ocean-light transition-colors">
+                            Explore Tax Services <span class="text-ocean-accent">→</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 border p-8 bg-[#FAF6F0] relative grid-line">
+                    <p class="text-[10px] uppercase tracking-widest opacity-60 mb-2">Institutional Standards</p>
+                    <ul class="space-y-4 text-xs tracking-wide">
+                        <li class="flex gap-2 items-start"><span class="text-ocean-accent">✔</span> <span>Zero gating: No minimum household assets for tax prep</span></li>
+                        <li class="flex gap-2 items-start"><span class="text-ocean-accent">✔</span> <span>Dual-layer certified public accountant verification</span></li>
+                        <li class="flex gap-2 items-start"><span class="text-ocean-accent">✔</span> <span>Complete compliance optimization using real-time code changes</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Pathing Tool Section (Business Management Segment) -->
+        <section class="py-28 px-6 bg-ocean text-sand relative overflow-hidden">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="max-w-3xl mb-16 space-y-4">
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-sand-dark font-semibold block">Interactive Gate</span>
+                    <h2 class="font-serif text-4xl md:text-6xl font-light">High-Touch Business Management</h2>
+                    <p class="font-sans font-light text-sand-dark/80 text-lg leading-relaxed max-w-xl">
+                        Select your operational archetype below. Our pathing engine segments tailored risk analysis, legacy architecture, and wealth transitions configured for your exact profile.
+                    </p>
+                </div>
+
+                <!-- Pathing Selector Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                    <button onclick="switchArchetype('elite')" id="btn-elite" class="archetype-btn text-left p-6 border border-sand/10 bg-sand/5 hover:bg-sand/10 transition-all duration-300 group rounded-none active-archetype">
+                        <p class="text-[10px] uppercase tracking-widest text-sand-dark mb-4">Archetype 01</p>
+                        <h4 class="font-serif text-xl font-medium tracking-wide">Elite Performers</h4>
+                        <p class="text-[11px] opacity-60 mt-1">Athletes & Entertainers</p>
+                    </button>
+
+                    <button onclick="switchArchetype('corporate')" id="btn-corporate" class="archetype-btn text-left p-6 border border-sand/10 bg-transparent hover:bg-sand/10 transition-all duration-300 group rounded-none">
+                        <p class="text-[10px] uppercase tracking-widest text-sand-dark mb-4">Archetype 02</p>
+                        <h4 class="font-serif text-xl font-medium tracking-wide">Corporate Leaders</h4>
+                        <p class="text-[11px] opacity-60 mt-1">C-Suite Executives</p>
+                    </button>
+
+                    <button onclick="switchArchetype('wealth')" id="btn-wealth" class="archetype-btn text-left p-6 border border-sand/10 bg-transparent hover:bg-sand/10 transition-all duration-300 group rounded-none">
+                        <p class="text-[10px] uppercase tracking-widest text-sand-dark mb-4">Archetype 03</p>
+                        <h4 class="font-serif text-xl font-medium tracking-wide">Wealth Creators</h4>
+                        <p class="text-[11px] opacity-60 mt-1">Founders & Entrepreneurs</p>
+                    </button>
+
+                    <button onclick="switchArchetype('legacy')" id="btn-legacy" class="archetype-btn text-left p-6 border border-sand/10 bg-transparent hover:bg-sand/10 transition-all duration-300 group rounded-none">
+                        <p class="text-[10px] uppercase tracking-widest text-sand-dark mb-4">Archetype 04</p>
+                        <h4 class="font-serif text-xl font-medium tracking-wide">Legacy Planners</h4>
+                        <p class="text-[11px] opacity-60 mt-1">Multi-Gen Families</p>
+                    </button>
+                </div>
+
+                <!-- Interactive Details Panel (JS Driven transition) -->
+                <div class="bg-[#112744] border border-sand/15 p-8 md:p-12 transition-opacity duration-300" id="archetype-panel">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-ocean-accent font-semibold block" id="arch-tag">ATHLETES & ENTERTAINERS</span>
+                            <h3 class="font-serif text-3xl md:text-4xl font-light text-sand" id="arch-title">Multi-Stream Revenue & Empire Building</h3>
+                            <p class="font-sans font-light text-sand/80 leading-relaxed text-sm" id="arch-description">
+                                We manage highly volatile, compressed earning windows, building multi-generational security out of unpredictable income years. From active corporate endorsement structure compliance, intellectual property protection, to multi-jurisdictional tax filings.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-sand/10">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-sand-dark mb-1">Key Security Pillar</p>
+                                    <p class="text-sm font-medium" id="arch-pillar-1">Global IP & Entity Protection</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-sand-dark mb-1">Tax Architecture</p>
+                                    <p class="text-sm font-medium" id="arch-pillar-2">Multi-State Jock Tax Exemption</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lg:col-span-5 flex flex-col items-center justify-center p-8 bg-ocean-light border border-sand/10 space-y-6 text-center">
+                            <p class="text-xs uppercase tracking-[0.2em] text-sand-dark">REQUEST ELITE PATHWAY PROSPECTUS</p>
+                            <p class="text-sm font-light text-sand/80">Connect with our specialized partner assigned to this exclusive archetype.</p>
+                            <a href="javascript:void(0)" onclick="navigateTo('contact')" class="bg-sand text-ocean hover:bg-ocean-accent hover:text-sand transition-all duration-300 w-full py-4 text-xs uppercase tracking-widest font-semibold block text-center">
+                                Inquire Privately
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ================= PAGE 2: TAX PREPARATION ================= -->
+    <main id="page-tax-prep" class="page-transition hidden-page">
+        <!-- Hero/Header -->
+        <section class="py-20 bg-white border-b grid-line">
+            <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ocean-accent font-semibold block">Service Pillar 01</span>
+                <h1 class="font-serif text-5xl md:text-7xl font-light text-ocean">Tax Preparation</h1>
+                <p class="text-lg max-w-2xl mx-auto text-ocean/70 font-light leading-relaxed">
+                    Sovereign-grade tax filing, dual-tier validation, and structured cloud document flow. Designed to be accessible to individuals, families, and growing businesses alike.
+                </p>
+            </div>
+        </section>
+
+        <!-- Dynamic Document Vault Interface -->
+        <section class="py-20 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="font-serif text-3xl md:text-4xl font-light">Stress-Free Digital Collection</h2>
+                <p class="text-ocean/80 font-light leading-relaxed text-sm">
+                    Our platform allows clients to securely transition historical documents, tax returns, W2s, and 1099s into a secured network space. Everything undergoes instant processing and security handshakes before being assigned directly to your allocated executive CPA.
+                </p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="text-ocean-accent font-bold">✓</span>
+                        <span class="text-xs tracking-wider uppercase opacity-75">Dual CPA validation before transmission</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-ocean-accent font-bold">✓</span>
+                        <span class="text-xs tracking-wider uppercase opacity-75">Direct connection to Schwab & Fidelity</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-ocean-accent font-bold">✓</span>
+                        <span class="text-xs tracking-wider uppercase opacity-75">Integrated multi-state optimization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vault Drag/Drop Demonstration -->
+            <div class="lg:col-span-7 bg-[#FBF9F6] border grid-line p-8 md:p-12 space-y-8 relative">
+                <div class="absolute -top-3 left-6 bg-ocean text-sand text-[9px] uppercase tracking-[0.2em] font-medium px-4 py-1.5">
+                    Live Secure Repository
+                </div>
+                
+                <div class="space-y-2">
+                    <h3 class="font-serif text-xl font-medium">Digital Tax Repository</h3>
+                    <p class="text-xs text-ocean/60 font-light">Drop and secure your structural filings directly below.</p>
+                </div>
+
+                <div class="border-2 border-dashed border-sand-dark/50 hover:border-ocean-accent transition-colors rounded-none p-10 text-center cursor-pointer bg-white" id="upload-zone-page">
+                    <div class="max-w-xs mx-auto space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-sand/50 mx-auto flex items-center justify-center">
+                            <svg class="w-6 h-6 text-ocean/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        </div>
+                        <p class="text-xs tracking-wider uppercase opacity-80" id="upload-status-page">Drop W2, 1099, or Entity Documents</p>
+                        <p class="text-[10px] text-ocean/50 font-light">Encrypted via 256-bit institutional protocol</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Absolute Inclusivity Highlight -->
+        <section class="py-20 bg-ocean text-sand">
+            <div class="max-w-7xl mx-auto px-6 text-center space-y-6">
+                <h2 class="font-serif text-3xl md:text-5xl font-light">Accessible to All. Period.</h2>
+                <p class="max-w-2xl mx-auto font-light text-sand-dark leading-relaxed">
+                    We maintain that high-end tax accuracy should not be an exclusive asset. Our processes are open to all individuals, households, and emerging enterprises wishing to protect their income and build a strategic foundation.
+                </p>
+                <div class="pt-4">
+                    <button onclick="navigateTo('contact')" class="bg-sand text-ocean hover:bg-ocean-accent hover:text-sand transition-all px-8 py-4 text-xs uppercase tracking-widest font-semibold">
+                        Get Started Today
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ================= PAGE 3: STRATEGIC ACCOUNTING ================= -->
+    <main id="page-accounting" class="page-transition hidden-page">
+        <!-- Hero/Header -->
+        <section class="py-20 bg-white border-b grid-line">
+            <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ocean-accent font-semibold block">Service Pillar 02</span>
+                <h1 class="font-serif text-5xl md:text-7xl font-light text-ocean">Strategic Accounting</h1>
+                <p class="text-lg max-w-2xl mx-auto text-ocean/70 font-light leading-relaxed">
+                    Resilient dynamic ledger architecture and corporate entity optimization. We scale as you scale, delivering sovereign clarity across your entire accounting cycle.
+                </p>
+            </div>
+        </section>
+
+        <!-- Ledger Dynamics Grid -->
+        <section class="py-24 px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <h2 class="font-serif text-3xl md:text-4xl font-light">Flawless Accounting Dynamics</h2>
+                <p class="font-light text-ocean/80 leading-relaxed text-sm">
+                    We organize complex multi-channel corporate records, run GAAP compliant ledger evaluations, construct customized cash flow strategies, and provide on-demand executive insights to steer corporate expansion safely.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 border grid-line bg-white text-center">
+                        <p class="font-serif text-3xl text-ocean-accent">99.9%</p>
+                        <p class="text-[10px] uppercase tracking-wider text-ocean/60 mt-1">Dynamic Audit Preparation</p>
+                    </div>
+                    <div class="p-4 border grid-line bg-white text-center">
+                        <p class="font-serif text-3xl text-ocean-accent">24h</p>
+                        <p class="text-[10px] uppercase tracking-wider text-ocean/60 mt-1">Average Response Latency</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conceptual Stack Demonstration -->
+            <div class="lg:col-span-6 bg-[#0B1E36] text-sand p-8 md:p-12 relative overflow-hidden">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-sand-dark block mb-4">Functional Dynamic Architecture</span>
+                <h3 class="font-serif text-2xl font-semibold mb-6">Strategic Stack Components</h3>
+                
+                <ul class="space-y-6 text-sm font-light text-sand/80">
+                    <li class="border-b border-sand/10 pb-4">
+                        <span class="text-xs tracking-widest text-ocean-accent uppercase font-bold block mb-1">01. Entity Organization</span>
+                        Selecting, establishing, and managing entity transformations (S-Corp, C-Corp, LLC).
+                    </li>
+                    <li class="border-b border-sand/10 pb-4">
+                        <span class="text-xs tracking-widest text-ocean-accent uppercase font-bold block mb-1">02. Micro-Audit Safeguards</span>
+                        Persistent real-time transaction mapping to safeguard audit paths ahead of filing cycles.
+                    </li>
+                    <li class="pb-2">
+                        <span class="text-xs tracking-widest text-ocean-accent uppercase font-bold block mb-1">03. CFO Dynamic Advisory</span>
+                        Evaluating margins, burn rates, and transaction viability via clear financial models.
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ================= PAGE 4: PREMIUM BUSINESS MANAGEMENT ================= -->
+    <main id="page-business-management" class="page-transition hidden-page">
+        <!-- Luxury Segment Header -->
+        <section class="py-24 bg-ocean text-sand border-b border-sand/10 relative overflow-hidden text-center">
+            <div class="absolute inset-0 opacity-5 pointer-events-none">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="20%" y1="0" x2="20%" y2="100%" stroke="white" stroke-width="1"/>
+                    <line x1="80%" y1="0" x2="80%" y2="100%" stroke="white" stroke-width="1"/>
+                </svg>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-6 space-y-6 relative z-10">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-sand-dark font-semibold block">Elite Advisory Gate</span>
+                <h1 class="font-serif text-5xl md:text-7xl font-light">Business Management</h1>
+                <p class="text-lg text-sand-dark/80 max-w-2xl mx-auto font-light leading-relaxed">
+                    Customized lifestyle operations, global asset protection, and structural risk models built explicitly for ultra-high-net-worth ecosystems.
+                </p>
+            </div>
+        </section>
+
+        <!-- Deep Archetype Profiles Grid -->
+        <section class="py-24 max-w-7xl mx-auto px-6 space-y-16">
+            <div class="text-center space-y-4">
+                <span class="text-xs uppercase tracking-widest text-ocean-accent font-semibold block">Segment Frameworks</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-light">Four Segment Structures</h2>
+                <p class="text-sm font-light text-ocean/60 max-w-xl mx-auto">Explore the core systems developed specifically for our primary corporate client archetypes.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Archetype 1 -->
+                <div class="border grid-line p-10 bg-white flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-ocean/50">Archetype 01</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-4">Elite Performers</h3>
+                        <p class="text-sm font-light text-ocean/85 leading-relaxed">
+                            Formulated for professional athletes, performers, and creators. We manage complex transient multi-state tax declarations (including athlete jock taxes) and structured corporate entities protecting primary IP assets.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs tracking-wide text-ocean/70 border-t grid-line pt-4">
+                        <li>✦ Global IP Protection Structuring</li>
+                        <li>✦ High-Volume Cash Flow Flowcharting</li>
+                    </ul>
+                </div>
+
+                <!-- Archetype 2 -->
+                <div class="border grid-line p-10 bg-white flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-ocean/50">Archetype 02</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-4">Corporate Leaders</h3>
+                        <p class="text-sm font-light text-ocean/85 leading-relaxed">
+                            Tailored to corporate executives and C-Suite leaders navigating complex salary mechanisms. We organize vesting schedules, RSU transitions, alternative minimum tax (AMT) mitigation, and SEC reporting boundaries.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs tracking-wide text-ocean/70 border-t grid-line pt-4">
+                        <li>✦ 10b5-1 Private Asset Execution</li>
+                        <li>✦ Concentrated Stock Hedging Models</li>
+                    </ul>
+                </div>
+
+                <!-- Archetype 3 -->
+                <div class="border grid-line p-10 bg-white flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-ocean/50">Archetype 03</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-4">Wealth Creators</h3>
+                        <p class="text-sm font-light text-ocean/85 leading-relaxed">
+                            Organized around founders, venture capital, and startup operators experiencing transaction liquidity. We coordinate pre-transaction estate design, Section 1202 QSBS optimization, and post-exit asset deployment.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs tracking-wide text-ocean/70 border-t grid-line pt-4">
+                        <li>✦ QSBS 100% Tax Exclusion Audits</li>
+                        <li>✦ Pre-liquidity Holding Trusts</li>
+                    </ul>
+                </div>
+
+                <!-- Archetype 4 -->
+                <div class="border grid-line p-10 bg-white flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-ocean/50">Archetype 04</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-4">Legacy Planners</h3>
+                        <p class="text-sm font-light text-ocean/85 leading-relaxed">
+                            Developed for multi-generational families and traditional private offices. We secure wealth transitions, coordinate private family foundations, manage real estate portfolios, and structure tax-free gifting schemes.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs tracking-wide text-ocean/70 border-t grid-line pt-4">
+                        <li>✦ Dynastic Family Trust Designs</li>
+                        <li>✦ Private Charitable Vehicles</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ================= PAGE 5: INSIGHTS HUB ================= -->
+    <main id="page-insights" class="page-transition hidden-page">
+        <!-- Insights Header -->
+        <section class="py-20 bg-white border-b grid-line text-center">
+            <div class="max-w-7xl mx-auto px-6 space-y-4">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ocean-accent font-semibold block">FWFM Journal</span>
+                <h1 class="font-serif text-5xl md:text-7xl font-light text-ocean">The Insights Hub</h1>
+                <p class="text-lg max-w-2xl mx-auto text-ocean/70 font-light leading-relaxed">
+                    Thought leadership, tax updates, and investment commentary written by the specialized experts at Folk Williams.
+                </p>
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section class="border-b grid-line bg-sand/40 py-6 px-6">
+            <div class="max-w-7xl mx-auto flex flex-wrap gap-4 justify-center text-xs uppercase tracking-widest font-medium">
+                <button class="px-4 py-2 bg-ocean text-sand transition-colors">All Commentary</button>
+                <button class="px-4 py-2 border border-ocean/10 hover:border-ocean transition-colors text-ocean">Tax & Estate</button>
+                <button class="px-4 py-2 border border-ocean/10 hover:border-ocean transition-colors text-ocean">C-Suite Benefits</button>
+                <button class="px-4 py-2 border border-ocean/10 hover:border-ocean transition-colors text-ocean">Family Wealth</button>
+            </div>
+        </section>
+
+        <!-- Journal Editorial Grid -->
+        <section class="py-20 max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Post 1 -->
+                <article onclick="openArticleModal('Navigating New Multi-State Tax Boundaries for Remote Founders', 'Remote founders in 2026 are confronting increasingly complex, state-level nexus boundaries as dynamic tax codes update. In this commentary, we outline the exact metrics required to avoid accidental tax exposure and maintain complete corporate structural isolation.')" class="space-y-4 group cursor-pointer">
+                    <div class="aspect-video bg-sand-dark/20 overflow-hidden relative border grid-line">
+                        <div class="absolute inset-0 flex items-center justify-center bg-[#FAF6F0] p-6 text-center">
+                            <span class="font-serif italic text-xl text-ocean/30 group-hover:scale-105 transition-transform duration-700">Q3 Wealth Strategies</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex gap-4 text-[10px] uppercase tracking-widest text-ocean/50 font-semibold">
+                            <span>JUNE 2026</span>
+                            <span>•</span>
+                            <span>TAX & ESTATE</span>
+                        </div>
+                        <h3 class="font-serif text-2xl group-hover:text-ocean-accent transition-colors">Navigating New Multi-State Tax Boundaries for Remote Founders</h3>
+                        <p class="text-sm text-ocean/70 leading-relaxed font-light line-clamp-3">
+                            An examination of the legal nuances across changing nexus definitions for remote business entities in 2026. Learn how to prevent unexpected cross-state liabilities.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article onclick="openArticleModal('Optimizing RSU Vesting Windows Against High Liquidity Phases', 'When compensation packages are heavily weighted toward stock and RSUs, timing is everything. We investigate AMT shielding tactics, alternative cashout options, and pre-scheduled vesting adjustments built to defend corporate officers from massive, high-bracket tax spikes.')" class="space-y-4 group cursor-pointer">
+                    <div class="aspect-video bg-sand-dark/20 overflow-hidden relative border grid-line">
+                        <div class="absolute inset-0 flex items-center justify-center bg-[#FAF6F0] p-6 text-center">
+                            <span class="font-serif italic text-xl text-ocean/30 group-hover:scale-105 transition-transform duration-700">Executive Compensation</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex gap-4 text-[10px] uppercase tracking-widest text-ocean/50 font-semibold">
+                            <span>MAY 2026</span>
+                            <span>•</span>
+                            <span>C-SUITE</span>
+                        </div>
+                        <h3 class="font-serif text-2xl group-hover:text-ocean-accent transition-colors">Optimizing RSU Vesting Windows Against High Liquidity Phases</h3>
+                        <p class="text-sm text-ocean/70 leading-relaxed font-light line-clamp-3">
+                            How public and high-growth private tech leaders can mitigate sudden high bracket surges during massive stock vestments.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article onclick="openArticleModal('The Architectural Mechanics of Modern Family Office Structuring', 'Building a modern family office ecosystem requires precise trust design, localized legal shields, and generational asset partitioning. Our executive partners breakdown the multi-layered structuring processes necessary to navigate legacy transitions.')" class="space-y-4 group cursor-pointer">
+                    <div class="aspect-video bg-sand-dark/20 overflow-hidden relative border grid-line">
+                        <div class="absolute inset-0 flex items-center justify-center bg-[#FAF6F0] p-6 text-center">
+                            <span class="font-serif italic text-xl text-ocean/30 group-hover:scale-105 transition-transform duration-700">Family Office Design</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex gap-4 text-[10px] uppercase tracking-widest text-ocean/50 font-semibold">
+                            <span>APRIL 2026</span>
+                            <span>•</span>
+                            <span>LEGACY</span>
+                        </div>
+                        <h3 class="font-serif text-2xl group-hover:text-ocean-accent transition-colors">The Architectural Mechanics of Modern Family Office Structuring</h3>
+                        <p class="text-sm text-ocean/70 leading-relaxed font-light line-clamp-3">
+                            Our internal deep dive on building resilient cross-generation holding entities to safeguard wealth and avoid estate disputes.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Insights Modal Preview -->
+        <div id="article-modal" class="fixed inset-0 bg-ocean/75 backdrop-blur-sm hidden items-center justify-center z-50 p-6">
+            <div class="bg-sand text-ocean max-w-2xl w-full p-8 md:p-12 border grid-line relative space-y-6">
+                <button onclick="closeArticleModal()" class="absolute top-4 right-4 text-2xl hover:text-ocean-accent transition-colors">&times;</button>
+                <div class="space-y-2">
+                    <span class="text-[10px] uppercase tracking-widest text-ocean-accent font-semibold">Institutional Insight Preview</span>
+                    <h2 class="font-serif text-3xl font-light" id="modal-title">Article Title</h2>
+                </div>
+                <p class="text-sm font-light text-ocean/80 leading-relaxed" id="modal-body">Article content placeholder.</p>
+                <div class="pt-4 border-t grid-line flex justify-between items-center text-xs">
+                    <span class="opacity-60">Full Journal Access restricted to active FWFM partners.</span>
+                    <button onclick="navigateTo('contact')" class="text-ocean-accent font-semibold uppercase tracking-wider">Inquire for Intake →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- ================= PAGE 6: CONTACT & PORTALS ================= -->
+    <main id="page-contact" class="page-transition hidden-page">
+        <!-- Contact Grid Header -->
+        <section class="py-20 bg-white border-b grid-line">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-ocean-accent font-semibold block">Client Network Gate</span>
+                    <h1 class="font-serif text-4xl md:text-6xl font-light text-ocean">Contact & Portals</h1>
+                    <p class="text-ocean/70 font-light leading-relaxed">
+                        Access third-party custodial vaults or connect directly with our secure transition team.
+                    </p>
+                </div>
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <a href="https://www.fidelity.com" target="_blank" class="p-6 border grid-line bg-[#FAF6F0] hover:bg-ocean hover:text-sand transition-all text-center">
+                        <p class="font-serif text-lg font-bold italic">Fidelity</p>
+                        <p class="text-[10px] uppercase tracking-widest mt-1 opacity-70">Client Portal ↗</p>
+                    </a>
+                    <a href="https://www.schwab.com" target="_blank" class="p-6 border grid-line bg-[#FAF6F0] hover:bg-ocean hover:text-sand transition-all text-center">
+                        <p class="font-serif text-lg font-bold italic">Charles Schwab</p>
+                        <p class="text-[10px] uppercase tracking-widest mt-1 opacity-70">Schwab Alliance ↗</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-functional Secure Form -->
+        <section class="py-20 max-w-7xl mx-auto px-6">
+            <div class="bg-[#FAF6F0] p-8 md:p-12 border grid-line space-y-8 max-w-3xl mx-auto">
+                <div class="text-center space-y-2">
+                    <h2 class="font-serif text-3xl font-light">Secure Intake Registration</h2>
+                    <p class="text-xs text-ocean/60 font-light">Encrypted end-to-end transmission to compliance specialists.</p>
+                </div>
+
+                <form class="space-y-6" onsubmit="handleContactSubmit(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-ocean/60 mb-2">Legal Individual Name</label>
+                            <input type="text" required class="w-full bg-white border grid-line px-4 py-3 text-sm focus:outline-none focus:border-ocean-accent rounded-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-ocean/60 mb-2">Security Handshake Email</label>
+                            <input type="email" required class="w-full bg-white border grid-line px-4 py-3 text-sm focus:outline-none focus:border-ocean-accent rounded-none">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-ocean/60 mb-2">Intended Service Pipeline</label>
+                            <select class="w-full bg-white border grid-line px-4 py-3 text-sm focus:outline-none focus:border-ocean-accent rounded-none">
+                                <option>Tax Preparation (Individuals & Families)</option>
+                                <option>Strategic Dynamic Accounting (Businesses)</option>
+                                <option>Exclusive Business Management (Elite Performers)</option>
+                                <option>Exclusive Business Management (Corporate Leaders)</option>
+                                <option>Exclusive Business Management (Wealth Creators)</option>
+                                <option>Exclusive Business Management (Legacy Planners)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-ocean/60 mb-2">Assumed Net Asset Classification</label>
+                            <select class="w-full bg-white border grid-line px-4 py-3 text-sm focus:outline-none focus:border-ocean-accent rounded-none">
+                                <option>&lt; $1,000,000 (Tax Prep Entry)</option>
+                                <option>$1,000,000 - $5,000,000</option>
+                                <option>$5,000,000 - $25,000,000</option>
+                                <option>$25,000,000 + (HNW Family Office Pool)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-ocean/60 mb-2">Structural Requirements or Message</label>
+                        <textarea rows="4" class="w-full bg-white border grid-line px-4 py-3 text-sm focus:outline-none focus:border-ocean-accent rounded-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-ocean hover:bg-ocean-light text-sand text-xs uppercase tracking-widest font-semibold py-4 transition-all duration-300">
+                        Initiate Secure Transition Protocol
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="bg-ocean text-sand py-16 px-6 border-t border-sand/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Branding Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <!-- Referencing verbatim: FWFM Logo_2.jpg -->
+                    <img src="FWFM Logo_2.jpg" alt="FWFM Small Logo" class="h-8 w-auto filter brightness-0 invert">
+                    <span class="font-serif text-lg tracking-wide">Folk Williams</span>
+                </div>
+                <p class="text-xs text-sand-dark/60 font-light leading-relaxed">
+                    Completely modernizing wealth architecture with warm corporate alignment. Built upon deep institutional legacy, executed with high-fidelity digital velocity.
+                </p>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="space-y-3">
+                <p class="text-[10px] uppercase tracking-widest text-sand-dark">Service Pillars</p>
+                <ul class="space-y-2 text-xs font-light text-sand-dark/80">
+                    <li><a href="javascript:void(0)" onclick="navigateTo('tax-prep')" class="hover:text-ocean-accent">Tax Preparation Services</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateTo('accounting')" class="hover:text-ocean-accent">Strategic Accounting Portal</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateTo('business-management')" class="hover:text-ocean-accent">Exclusive HNW Advisory</a></li>
+                </ul>
+            </div>
+
+            <!-- Resource Gateway -->
+            <div class="space-y-3">
+                <p class="text-[10px] uppercase tracking-widest text-sand-dark">Compliance Gateways</p>
+                <ul class="space-y-2 text-xs font-light text-sand-dark/80">
+                    <li><a href="javascript:void(0)" onclick="navigateTo('contact')" class="hover:text-ocean-accent">Charles Schwab Gateway</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateTo('contact')" class="hover:text-ocean-accent">Fidelity Client Portal</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateTo('insights')" class="hover:text-ocean-accent">Regulatory Journal</a></li>
+                </ul>
+            </div>
+
+            <!-- Disclosures -->
+            <div class="space-y-3">
+                <p class="text-[10px] uppercase tracking-widest text-sand-dark">Compliance & Security</p>
+                <p class="text-[10px] text-sand-dark/50 leading-relaxed font-light">
+                    Folk Williams Financial Management is a registered investment adviser and compliance consulting platform. Past performance is no guarantee of future returns. Asset custody provided via Fidelity and Charles Schwab institutional branches.
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-sand/10 flex flex-col sm:flex-row justify-between text-[11px] text-sand-dark/40 font-light">
+            <span>© 2026 Folk Williams Financial Management. All Private Rights Reserved.</span>
+            <div class="flex gap-4 mt-2 sm:mt-0">
+                <a href="javascript:void(0)" class="hover:text-sand">Privacy Policy</a>
+                <span>•</span>
+                <a href="javascript:void(0)" class="hover:text-sand">SEC Disclosures</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Functionality -->
+    <script>
+        // SPA Page Routing System
+        const pages = ['home', 'tax-prep', 'accounting', 'business-management', 'insights', 'contact'];
+
+        function navigateTo(targetPageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                const element = document.getElementById(`page-${page}`);
+                if (element) {
+                    element.classList.remove('active-page');
+                    element.classList.add('hidden-page');
+                }
+                const navLink = document.getElementById(`nav-${page}`);
+                if (navLink) {
+                    navLink.classList.remove('text-ocean-accent', 'border-ocean-accent');
+                    navLink.classList.add('border-transparent');
+                }
+            });
+
+            // Show current active page
+            const targetElement = document.getElementById(`page-${targetPageId}`);
+            if (targetElement) {
+                targetElement.classList.remove('hidden-page');
+                targetElement.classList.add('active-page');
+            }
+
+            // Highlight corresponding navbar item
+            const activeNavLink = document.getElementById(`nav-${targetPageId}`);
+            if (activeNavLink) {
+                activeNavLink.classList.add('text-ocean-accent', 'border-ocean-accent');
+                activeNavLink.classList.remove('border-transparent');
+            }
+
+            // Smooth scroll to top of viewport
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize Home active state on nav load
+        document.addEventListener("DOMContentLoaded", () => {
+            navigateTo('home');
+        });
+
+        // Interactive Archetypes Mapping Object (Homepage tool)
+        const archetypes = {
+            elite: {
+                tag: "ATHLETES & ENTERTAINERS",
+                title: "Multi-Stream Revenue & Empire Building",
+                desc: "We manage highly volatile, compressed earning windows, building multi-generational security out of unpredictable income years. From active corporate endorsement structure compliance, intellectual property protection, to multi-jurisdictional tax filings.",
+                p1: "Global IP & Entity Protection",
+                p2: "Multi-State Jock Tax Exemption"
+            },
+            corporate: {
+                tag: "C-SUITE EXECUTIVES",
+                title: "Equity Compensation & RSU Optimization",
+                desc: "Focused on high-tier corporate leaders with complex asset distributions. We streamline complex vesting sequences, configure alternative minimum tax (AMT) offsets, and architecture structural cash-outs that defend against deep bracket escalation.",
+                p1: "Alternative Minimum Tax (AMT) Strategy",
+                p2: "10b5-1 Private Asset Liquidation"
+            },
+            wealth: {
+                tag: "FOUNDERS & ENTREPRENEURS",
+                title: "Business-to-Personal Transitions & Liquidity Events",
+                desc: "Built to structure large-scale cash conversions, private venture buyouts, and pre-IPO positioning. We align corporate structures cleanly to facilitate flawless tax exemptions (like Section 1202 QSBS) prior to closing transactions.",
+                p1: "Section 1202 QSBS Tax Exclusion",
+                p2: "Pre-Transaction Estate Shielding"
+            },
+            legacy: {
+                tag: "MULTI-GENERATIONAL FAMILIES",
+                title: "Wealth Preservation & Family Office Dynamics",
+                desc: "Delivering institutional-grade family office ecosystems. We develop bespoke multi-family trusts, manage sovereign family foundation grants, align private trust companies, and establish solid tax-free asset handovers.",
+                p1: "Private Family Foundation Grants",
+                p2: "Tax-Free Dynamic Gifting Channels"
+            }
+        };
+
+        // Switch Archetypes in the pathing tool
+        function switchArchetype(key) {
+            document.querySelectorAll('.archetype-btn').forEach(btn => {
+                btn.classList.remove('bg-sand/15', 'border-ocean-accent');
+                btn.classList.add('bg-transparent', 'border-sand/10');
+            });
+
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.classList.remove('bg-transparent', 'border-sand/10');
+            activeBtn.classList.add('bg-sand/15', 'border-ocean-accent');
+
+            const panel = document.getElementById('archetype-panel');
+            panel.style.opacity = '0';
+
+            setTimeout(() => {
+                document.getElementById('arch-tag').innerText = archetypes[key].tag;
+                document.getElementById('arch-title').innerText = archetypes[key].title;
+                document.getElementById('arch-description').innerText = archetypes[key].desc;
+                document.getElementById('arch-pillar-1').innerText = archetypes[key].p1;
+                document.getElementById('arch-pillar-2').innerText = archetypes[key].p2;
+                
+                panel.style.opacity = '1';
+            }, 200);
+        }
+
+        // Article Modal Handlers (Insights Hub)
+        function openArticleModal(title, body) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerText = body;
+            const modal = document.getElementById('article-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Mock Document Uploader Integration (Tax Prep Page)
+        const uploadZonePage = document.getElementById('upload-zone-page');
+        const uploadStatusPage = document.getElementById('upload-status-page');
+        
+        if (uploadZonePage) {
+            uploadZonePage.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZonePage.classList.add('border-ocean-accent', 'bg-sand/30');
+            });
+
+            uploadZonePage.addEventListener('dragleave', () => {
+                uploadZonePage.classList.remove('border-ocean-accent', 'bg-sand/30');
+            });
+
+            uploadZonePage.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZonePage.classList.remove('border-ocean-accent', 'bg-sand/30');
+                uploadStatusPage.innerHTML = "🔐 <span class='text-green-600 font-semibold'>Security Handshake Established. File Encrypted & Uploaded!</span>";
+            });
+
+            uploadZonePage.addEventListener('click', () => {
+                uploadStatusPage.innerHTML = "🔐 <span class='text-green-600 font-semibold'>Local File Explorer Handshake Secured! File Uploaded.</span>";
+            });
+        }
+
+        // Intake Form Submit
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert("Intake request secure handshake complete. Our dedicated partner will reach out within 4 banking hours.");
+        }
+    </script>
+</body>
+</html>
